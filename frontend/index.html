@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nivo Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <p class="brand"><b>N</b><span>NIVO<small>EXPENSE TRACKER</small></span></p>
+    <nav>
+      <a href="#overview"><i aria-hidden="true">▦</i>Overview</a>
+      <a href="#transactions"><i aria-hidden="true">⇄</i>Transactions</a>
+      <a href="#spending"><i aria-hidden="true">◔</i>Analytics</a>
+      <a href="#budgets"><i aria-hidden="true">◎</i>Budgets</a>
+      <a href="#goals"><i aria-hidden="true">★</i>Savings Goals</a>
+      <a href="#categories"><i aria-hidden="true">◈</i>Categories</a>
+      <a href="#reports"><i aria-hidden="true">▤</i>Reports</a>
+      <a href="#profile"><i aria-hidden="true">☺</i>My Profile</a>
+      <a href="#notifications"><i aria-hidden="true">♪</i>Notifications <b id="badge"></b></a>
+      <a href="#settings"><i aria-hidden="true">⚙</i>Settings</a>
+      <a href="#help"><i aria-hidden="true">?</i>Help &amp; Support</a>
+      <button id="logout">⎋ Logout</button>
+    </nav>
+    <p class="muted sid">Student ID KSF-1374</p>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu" class="ghost" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <div class="title"><p class="muted">Welcome back · <time id="today"></time></p><h1>Financial Overview</h1></div>
+      <button id="open-add" class="primary">＋ Add expense</button>
+    </header>
+
+    <p id="loading" role="status"><span></span><span></span><span></span><em>Loading your expenses… the server may take a minute to wake.</em></p>
+    <div id="error" role="alert" hidden>
+      <p id="error-text"></p>
+      <button id="retry" class="primary">Try again</button>
+    </div>
+
+    <div id="content" hidden>
+      <div class="card row"><span class="muted">Records tagged “Sample” are demo data, not real spending.</span><span><button id="load-sample">Load sample data</button> <button id="clear-sample">Clear sample data</button></span></div>
+      <section id="overview" class="stats">
+        <article class="card hero"><h2>Total expenses</h2><strong id="total"></strong></article>
+        <article class="card"><h2>Transactions</h2><strong id="count"></strong></article>
+        <article class="card"><h2>Average expense</h2><strong id="average"></strong></article>
+      </section>
+
+      <section id="spending" class="charts">
+        <article class="card">
+          <h2>Monthly spending</h2>
+          <div id="chart"></div>
+          <p id="chart-detail" class="muted" aria-live="polite"></p>
+        </article>
+        <article class="card"><h2>By category</h2><div id="donut" aria-hidden="true"></div><ul id="breakdown"></ul></article>
+      </section>
+
+      <section id="analytics" class="card"><div class="row tools"><label>From <input id="a-from" type="date"></label><label>To <input id="a-to" type="date"></label><button id="a-all">All time</button></div><p id="a-note" role="status" class="muted"></p><div id="a-body"><dl id="a-stats"></dl><h2>Monthly spending</h2><div id="a-months" class="plot"></div><h2>Spending trend</h2><div id="a-trend"></div><h2>Month by month</h2><ul id="a-compare"></ul><h2>Yearly spending</h2><div id="a-years" class="plot"></div><h2>Category comparison</h2><ul id="a-cats"></ul></div></section>
+      <section id="budgets" class="card"><div class="row"><h2>Budgets</h2><button id="new-budget">＋ Budget</button></div><ul id="budget-list"></ul></section>
+      <section id="goals" class="card"><div class="row"><h2>Savings goals</h2><button id="new-goal">＋ Goal</button></div><ul id="goal-list"></ul></section>
+      <section id="categories" class="card"><div class="row"><h2>Categories</h2><button id="new-category">＋ Category</button></div><ul id="category-list"></ul></section>
+      <section id="reports" class="card"><div class="row"><h2>Report</h2><label>Period <input id="period" maxlength="7" placeholder="2026-12 or 2026"></label><button id="print">Print or save as PDF</button></div><p id="report-note" role="status"></p><dl id="report"></dl></section>
+      <section id="settings" class="card"><h2>Settings</h2><label>Theme <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Currency <select id="p-currency"><option value="NGN">Naira (₦)</option><option value="USD">US dollar ($)</option><option value="GBP">Pound (£)</option><option value="EUR">Euro (€)</option></select></label><label>Number format <select id="p-locale"><option value="en-NG">1,234.50</option><option value="de-DE">1.234,50</option><option value="fr-FR">1 234,50</option></select></label><label>Date format <select id="p-date"><option value="dmy">DD/MM/YYYY</option><option value="mdy">MM/DD/YYYY</option><option value="ymd">YYYY-MM-DD</option></select></label><p class="muted">Changing currency changes the symbol only. Amounts are not converted.</p><label><input type="checkbox" id="p-expense"> Expense notifications</label><label><input type="checkbox" id="p-budget"> Budget notifications</label><label><input type="checkbox" id="p-goal"> Goal notifications</label><label><input type="checkbox" id="p-charts"> Show charts on Overview</label><label><input type="checkbox" id="p-budgets"> Show budgets on Overview</label><label><input type="checkbox" id="p-goals"> Show goals on Overview</label><label><input type="checkbox" id="p-recent"> Show recent transactions on Overview</label></section>
+      <section id="profile" class="card"><h2>My Profile</h2><p class="muted">Demo profile, saved only in this browser. It is not an account and has no password.</p><b id="avatar"></b>
+        <form id="profile-form"><label>Full name <input name="fullname" maxlength="60" required></label><label>Email <input name="email" type="email" required></label><div class="row"><button class="primary">Save changes</button></div></form></section>
+      <section id="notifications" class="card"><div class="row"><h2>Notifications</h2><button id="read-all">Mark all as read</button></div><ul id="note-list"></ul></section>
+      <section id="help" class="card"><h2>Help &amp; Support</h2><details><summary>Getting started</summary><p>The app opens with sample data. Press Clear sample data on Overview or Transactions to start fresh.</p></details><details><summary>Adding expenses</summary><p>Press Add expense, enter a description, amount, category and date, then save.</p></details><details><summary>Editing and deleting</summary><p>On Transactions use Details, Edit or Delete. Deleting asks for confirmation.</p></details><details><summary>Budgets</summary><p>Set one limit per category for each week, month or year. You are warned at 80% and when over. Periods follow UTC; weeks start on Monday.</p></details><details><summary>Savings goals</summary><p>Create a goal, then press Add money. Open Contribution history to see each entry.</p></details><details><summary>Analytics</summary><p>Choose a From and To date. Point at or tap a bar or dot for its figures.</p></details><details><summary>Reports and exports</summary><p>On Reports enter a year or month, then print or save as PDF. Export CSV is on Transactions.</p></details><details><summary>Why did my data disappear?</summary><p>It is held in server memory and resets on restart. Everyone using this server shares it.</p></details><details><summary>The app cannot reach the server</summary><p>Start the backend, check API_URL, and check FRONTEND_ORIGIN matches the page address. A sleeping server can take a minute to wake.</p></details><details><summary>Support</summary><p>Contact: [add your support contact here]</p></details></section>
+      <section id="transactions" class="card">
+        <div class="row">
+          <h2>Recent transactions</h2>
+          <label>Category
+            <select id="filter">
+              <option value="">All</option><option>Food</option><option>Transport</option><option>Bills</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <div class="row tools"><input id="search" type="search" placeholder="Search description" aria-label="Search description"><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select><label>From <input id="from" type="date"></label><label>To <input id="to" type="date"></label><button id="export">Export CSV</button></div>
+        <p id="empty" class="muted" hidden></p>
+        <ul id="list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="modal">
+    <form id="form" novalidate>
+      <h2 id="form-title">Add expense</h2>
+      <label>Description <input name="description" maxlength="60" autocomplete="off"></label>
+      <small id="description-error"></small>
+      <label>Amount <input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal"></label>
+      <small id="amount-error"></small>
+      <label>Category
+        <select name="category">
+          <option value="">Choose one</option><option>Food</option><option>Transport</option><option>Bills</option><option>Other</option>
+        </select>
+      </label>
+      <small id="category-error"></small>
+      <label>Date <input name="date" type="date"></label>
+      <small id="date-error"></small>
+      <small id="form-error" role="alert"></small>
+      <div class="row">
+        <button type="button" id="cancel" class="ghost">Cancel</button>
+        <button type="submit" id="save" class="primary">Save expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm"><form method="dialog"><h2>Delete expense?</h2><p id="confirm-text"></p><div class="row"><button autofocus>Keep it</button><button class="primary" value="yes">Delete</button></div></form></dialog>
+  <dialog id="plan"><form id="plan-form" novalidate><h2 id="plan-title"></h2><div id="plan-fields"></div><small id="plan-error" role="alert"></small><div class="row"><button type="button" id="plan-cancel">Cancel</button><button class="primary" id="plan-save">Save</button></div></form></dialog>
+  <dialog id="welcome"><form method="dialog"><h2>Demo session ended</h2><p>Your demo profile was removed from this browser. Expenses on the server are unchanged.</p><button class="primary">Enter demo again</button></form></dialog>
+  <dialog id="details"><h2>Transaction details</h2><dl id="d-list"></dl><div class="row"><button id="d-close">Close</button><button id="d-edit">Edit</button><button id="d-delete" class="primary">Delete</button></div></dialog>
+  <div id="tip" role="tooltip" hidden></div>
+  <p id="toast" role="status"></p>
+  <script src="script.js"></script>
+  <script src="plans.js"></script>
+  <script src="reports.js"></script>
+  <script src="categories.js"></script>
+  <script src="account.js"></script>
+  <script src="analytics.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
