@@ -1,5 +1,5 @@
 // Change this one line to your Render address after deploying.
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://nivo-expense-tracker.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 let prefs = { currency: "NGN", locale: "en-NG", date: "dmy", expense: true, budget: true, goal: true,
